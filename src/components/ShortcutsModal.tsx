@@ -10,6 +10,8 @@ const SHORTCUTS = [
   { key: 'Space', action: 'Play or pause scrolling' },
   { key: '↑ / ↓', action: 'Increase or decrease speed while talking' },
   { key: '← / →', action: 'Nudge script backward or forward' },
+  { key: 'C', action: 'Switch studio view immediately back to Camera' },
+  { key: 'N / B', action: 'Jump to next or previous media cue' },
   { key: 'M', action: 'Toggle horizontal mirror for beam-splitter rigs' },
   { key: 'R', action: 'Restart from the top with 3, 2, 1 countdown' },
   { key: 'Esc', action: 'Exit prompter and return to script editor' },
@@ -58,7 +60,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
 
         <div className="mt-4 divide-y divide-white/[0.06]">
           {SHORTCUTS.map((item) => (
-            <div key={item.key} className="flex items-center justify-between py-3 gap-4">
+            <div key={item.key} className="flex items-center justify-between py-2.5 gap-4">
               <span className="text-sm text-zinc-300">{item.action}</span>
               <kbd className="font-mono text-xs font-medium text-zinc-200 bg-white/[0.06] border border-white/10 rounded-md px-2.5 py-1 whitespace-nowrap shrink-0">
                 {item.key}
@@ -68,9 +70,9 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
         </div>
 
         <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-300 leading-relaxed">
-          <p className="font-medium text-white mb-1">Natural eye contact tip</p>
+          <p className="font-medium text-white mb-1">Natural eye contact &amp; cues</p>
           <p className="text-zinc-400">
-            Narrow the column width to roughly 55–70% and place the top of the window directly beneath your webcam. Your eyes barely move side to side while reading between the green arrows.
+            Narrow the column width to roughly 55–70% beneath your webcam. When a tagged line reaches the green arrows, your stage switches automatically—and pressing C returns to your camera anytime.
           </p>
         </div>
       </div>

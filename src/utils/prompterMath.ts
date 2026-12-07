@@ -1,4 +1,29 @@
 import { PrompterSettings, ScriptItem } from '../types/prompter';
+import { stripCueTagsForWordCount } from './cueParser';
+
+export interface StudioBackgroundPreset {
+  id: string;
+  label: string;
+  imageUrl: string;
+}
+
+export const STUDIO_BG_PRESETS: StudioBackgroundPreset[] = [
+  {
+    id: 'broadcast-studio',
+    label: 'Broadcast Studio',
+    imageUrl: '/src/assets/images/bg_studio_broadcast_1796676887567.jpg',
+  },
+  {
+    id: 'daylight-office',
+    label: 'Daylight Office',
+    imageUrl: '/src/assets/images/bg_office_daylight_1796676887965.jpg',
+  },
+  {
+    id: 'minimal-loft',
+    label: 'Minimal Loft',
+    imageUrl: '/src/assets/images/bg_loft_minimal_1796676888672.jpg',
+  },
+];
 
 export const DEFAULT_SETTINGS: PrompterSettings = {
   speed: 6,
@@ -10,6 +35,16 @@ export const DEFAULT_SETTINGS: PrompterSettings = {
   lineHeight: 1.45,
   countdownSeconds: 3,
   textAlign: 'left',
+  studioViewEnabled: true,
+  virtualBg: {
+    mode: 'none',
+    presetId: 'broadcast-studio',
+    customAssetId: null,
+    chromaSensitivity: 42,
+    edgeFeather: 3,
+  },
+  recordingMode: 'off',
+  driveFolder: null,
 };
 
 export const SAMPLE_SCRIPTS: ScriptItem[] = [
@@ -21,13 +56,11 @@ export const SAMPLE_SCRIPTS: ScriptItem[] = [
 
 When you record videos or hop on important calls, looking down at notes breaks your connection with the person watching.
 
-With your script scrolling right beneath the webcam, your eyes stay locked on the lens from start to finish.
+[[SHOW+PIP: Studio Backdrop | /src/assets/images/bg_studio_broadcast_1796676887567.jpg]] With your script scrolling right beneath the webcam, you can switch directly to slides, graphics, or video cues while keeping your eyes on the lens.
 
-All you have to do is read the line resting between the green arrows.
+[[CAMERA]] Take a breath at the end of each sentence, and press C anytime to jump straight back to your camera.
 
-Take a breath at the end of each sentence. Speed five or six feels slow when you test it silently, and completely natural once you start speaking out loud.
-
-If you speed up or slow down mid-take, tap the up or down arrow keys to match your voice, or press Space whenever you want to pause and ad-lib.
+Speed five or six feels slow when you test it silently, and completely natural once you start speaking out loud.
 
 Let's get into the main topic.`,
   },
@@ -60,9 +93,9 @@ Just clear delivery, steady pacing, and natural presence.`,
 ];
 
 export function countWords(text: string): number {
-  const trimmed = text.trim();
-  if (!trimmed) return 0;
-  return trimmed.split(/\s+/).length;
+  const spoken = stripCueTagsForWordCount(text).trim();
+  if (!spoken) return 0;
+  return spoken.split(/\s+/).length;
 }
 
 export function estimateWpm(speed: number): number {
@@ -95,11 +128,6 @@ export function formatClock(totalSeconds: number): string {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
-/**
- * Computes scroll speed in pixels per second.
- * Calibrated so speed 5–6 feels natural (~130–140 WPM) and scales proportionally
- * with fontSize so larger text doesn't feel disproportionately slow.
- */
 export function getScrollPxPerSecond(speed: number, fontSize: number): number {
   const clampedSpeed = Math.max(1, Math.min(20, speed));
   return clampedSpeed * 5.4 * (fontSize / 48);
