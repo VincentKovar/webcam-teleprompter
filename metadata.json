@@ -1,0 +1,6 @@
+{
+  "name": "Teleprompter",
+  "description": "A clean studio teleprompter that scrolls your script right under your webcam with green reading-line arrows, 3-2-1 countdown, live speed control, mirror mode, and floating camera window.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
