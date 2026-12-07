@@ -54,6 +54,8 @@ Place your cursor on any line of your script and click **Tag media / link**, **T
 - **Smart Web Links & Embeds:** Paste URLs for **YouTube**, **Vimeo**, **Google Slides**, **Figma**, direct images/videos, or external web pages (with a one-click companion-tab escape hatch for sites that block framing).
 - **Live Screen & Window Share:** Pre-connect any monitor, browser tab, or app window before your take so `[[SCREEN]]` cues switch instantaneously without interrupting your delivery.
 
+<img width="432" height="392" alt="Screenshot 2026-12-07 at 1 28 51 PM" src="https://github.com/user-attachments/assets/c4f725a7-a57e-405d-a6a3-b703fdc0c7bf" />
+
 ---
 
 ## Real-Time Virtual Camera Backgrounds
