@@ -1,10 +1,10 @@
 <div align="center">
 
-# Teleprompter Studio
+# Desktop Director, Your Teleprompter Studio
 
 **Keep your eyes on the lens. Let your script direct the show.**
 
-A modern browser-based teleprompter and presenter studio inspired by *Visual Communicator*. Your script scrolls right beneath your webcam between crisp green reading arrows—while tagged lines automatically switch your live camera feed to slides, graphics, videos, web embeds, or screen shares, with virtual backgrounds and pre-selected recording storage to your PC or Google Drive.
+A modern browser-based teleprompter and presenter studio inspired by *Visual Communicator*. Your script scrolls beneath your webcam between crisp green reading arrows—while tagged lines automatically switch your live camera feed to slides, graphics, videos, web embeds, or screen shares. Includes virtual backgrounds and you can store your recordings on your PC or Google Drive.
 
 <br />
 
@@ -14,11 +14,11 @@ A modern browser-based teleprompter and presenter studio inspired by *Visual Com
 
 ---
 
-## Why Teleprompter Studio?
+## Why Desktop Director Teleprompter Studio?
 
-Looking down at notes breaks connection on camera. Reading smoothly is only half the battle—most creators still juggle slide clickers, OBS scenes, messy rooms, and file exports after every take.
+Looking down at notes breaks your on camera connection. But just reading smoothly is only half the battle. Most creators still juggle slide clickers, OBS scenes, messy backgrounds, and file exports after every take.
 
-**Teleprompter Studio** puts everything into one distraction-free workflow:
+**Desktop Director Teleprompter Studio** puts everything into one distraction-free workflow:
 
 - **Eye-Line Reading Band** — Your script scrolls directly below your webcam lens between high-contrast green arrows (`▶ ◀`) so your eyes stay locked on the audience.
 - **Script-Driven Visual Switching** — Tag any line in your script with a link, uploaded slide, video, or screen share. As that line crosses the green arrows, your stage transitions automatically.
@@ -27,8 +27,10 @@ Looking down at notes breaks connection on camera. Reading smoothly is only half
 - **Float Near Camera** — Pop the prompter into an always-on-top floating strip (via Document Picture-in-Picture or top-edge camera dock) when recording inside Zoom, OBS, Loom, or Keynote.
 
 ---
+<img width="1133" height="871" alt="Screenshot 2026-12-07 at 1 24 59 PM" src="https://github.com/user-attachments/assets/fd1618f3-66fd-4a47-bb38-f467a6e58571" />
 
-## Live Cue Switching (Visual Communicator Workflow)
+
+## Live Cue Switching 
 
 <p align="center">
   <img src="./src/assets/images/readme_cue_switching_1796677735270.jpg" alt="Live studio monitor showing presentation slide with corner picture-in-picture presenter camera" width="100%" />
@@ -184,3 +186,7 @@ Using a physical beam-splitter glass teleprompter? Enable **Mirror** (`M`) for h
 ## License
 
 Built with React, TypeScript, Tailwind CSS, MediaPipe Vision, and Firebase Authentication.
+
+## Author
+
+Made by [Vincent Kovar](https://github.com/VincentKovar).
